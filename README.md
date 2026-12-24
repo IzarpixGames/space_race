@@ -1,29 +1,32 @@
 # Space Race
 
-Sparatutto spaziale arcade per il browser: si schivano meteore e alieni, si accumulano punti e si resiste il più a lungo possibile. Da soli o con altri giocatori collegati.
+A 2D arcade shooter for the browser. Dodge meteors, shoot aliens, fall into a black hole and try to come back. Alone, or with other players in the same sky.
 
-![Una partita](docs/gioco.jpg)
+![A run in progress](docs/gioco.jpg)
 
-## Come si gioca
+## How to play
 
-| Comando | Effetto |
+| Key | What it does |
 |---|---|
-| Frecce o `WASD` | muovi la navicella |
-| `Spazio` | accelerazione rapida, finché dura la barra gialla |
-| Clic o `F` | spara |
+| Arrows or `WASD` | steer the ship |
+| `Space` | boost, as long as the yellow bar lasts |
+| Click or `F` | fire |
+| `M` | sound on or off |
 
-Il mondo è infinito: uscendo da un lato si rientra dall'altro. I buchi neri portano nel Secondo Mondo, dove il tempo corre di più e le meteore valgono 10 punti. Dalle impostazioni si può guidare col mouse; su telefono e tablet ci sono i comandi a schermo.
+The world wraps around: leave from one side and you come back from the other. Mouse steering can be turned on in the settings, and phones and tablets get on-screen controls.
 
-| Bersaglio | Punti |
+| Target | Points |
 |---|---|
-| Ogni secondo in volo | 1 |
-| Meteora normale, rossa, cristallo | 3, 5, 7 |
-| Navicella aliena | 20 |
+| Every second alive | 1 |
+| Normal, red or crystal meteor | 3, 5, 7 |
+| Alien ship | 20 |
 | Dreadnought | 50 |
 
-## Avviarlo
+A black hole takes you to the Second World, where time runs faster and every meteor is worth 10. The way out opens after 30 seconds. The game is in Italian, with an English option in the settings.
 
-Il gioco è una sola pagina, senza niente da compilare:
+## Run it
+
+The whole game is one page, with nothing to build:
 
 ```sh
 git clone https://github.com/IzarpixGames/space_race.git
@@ -31,11 +34,11 @@ cd space_race/client
 python3 -m http.server 8000
 ```
 
-Poi si apre `http://localhost:8000`. All'ingresso c'è un accesso per profili: quelli di partenza si cambiano nell'elenco degli account dentro `client/index.html`. Vive tutto nel browser e serve a separare i record, non a proteggere dati.
+Then open `http://localhost:8000`. The first screen asks for a player profile: edit the starting accounts in `client/index.html` to add yours. Profiles live in the browser and only keep high scores apart, so never use a real password there.
 
-### Multigiocatore
+### Multiplayer
 
-Serve [Node](https://nodejs.org) 18 o più recente:
+You need [Node](https://nodejs.org) 18 or later:
 
 ```sh
 cd server
@@ -43,18 +46,22 @@ npm install
 npm start
 ```
 
-In `client/index.html` si mette in `SERVER_URL` l'indirizzo del proprio server. Senza server si gioca da soli.
+Put your server's address in `SERVER_URL`, inside `client/index.html`. Without a server the game is single player.
 
-Il server espone anche `/admin/online` e `/admin/logins` senza password: prima di metterlo in rete conviene toglierli o proteggerli.
+> The server also answers on `/admin/online` and `/admin/logins` with no password. Remove or protect those routes before putting it online.
 
-## Com'è fatto
+## Inside
 
-- `client/index.html`: il gioco, JavaScript e canvas
-- `server/server.js`: il multigiocatore, Node con Express e Socket.IO
-- `netlify.toml`: la pubblicazione del client
+| Path | What it is |
+|---|---|
+| `client/index.html` | the game: plain JavaScript and canvas |
+| `server/server.js` | multiplayer: Node, Express, Socket.IO |
+| `netlify.toml` | client deployment |
 
-## Licenza
+## License
 
-[MIT](LICENSE): si può copiare, modificare e ridistribuire liberamente, mantenendo la nota di copyright.
+[MIT](LICENSE). Copy it, change it, build on it; just keep the copyright notice.
 
-Un gioco di [Izarpix](https://github.com/izarpix-community), marchio indipendente. C'è anche la versione in tre dimensioni: [Space Race 3D](https://github.com/IzarpixGames/space_race_3D).
+---
+
+Made by [Izarpix](https://github.com/izarpix-community). There is a 3D version too: [Space Race 3D](https://github.com/IzarpixGames/space_race_3D).
