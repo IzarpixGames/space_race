@@ -34,7 +34,7 @@ cd space_race/client
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. The first screen asks for a player profile: edit the starting accounts in `client/index.html` to add yours. Profiles live in the browser and only keep high scores apart, so never use a real password there.
+Then open `http://localhost:8000`. No account and no password: you go straight in. The leaderboard name is optional, in the settings, and stays in your browser.
 
 ### Multiplayer
 
@@ -47,8 +47,6 @@ npm start
 ```
 
 Put your server's address in `SERVER_URL`, inside `client/index.html`. Without a server the game is single player.
-
-> The server also answers on `/admin/online` and `/admin/logins` with no password. Remove or protect those routes before putting it online.
 
 ## Inside
 

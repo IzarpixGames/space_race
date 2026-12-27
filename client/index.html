@@ -488,35 +488,6 @@
 <body>
 
 
-<!-- ════════════════════════════════════════════════════════════════
-     LOGIN SCREEN — shown before everything, z-index 200
-     ════════════════════════════════════════════════════════════════ -->
-<div id="login-screen" style="position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at center,rgba(0,30,60,0.96) 0%,rgba(3,7,15,0.99) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;">
-  <div class="logo" style="margin-bottom:6px;">SPACE RACE</div>
-  <div class="sub" style="margin-bottom:40px;" data-i="sub_tagline">SOPRAVVIVI AL COSMO</div>
-
-  <div style="width:310px;background:rgba(0,20,40,0.88);border:1px solid rgba(0,245,255,0.28);border-radius:6px;padding:30px 28px 26px;backdrop-filter:blur(14px);">
-    <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:0.32em;color:rgba(200,232,248,0.4);margin-bottom:22px;text-align:center;">ACCESSO AL PROFILO</div>
-
-    <label style="display:block;font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:0.22em;color:rgba(200,232,248,0.38);margin-bottom:5px;">NOME UTENTE</label>
-    <input id="login-user" type="text" autocomplete="off" spellcheck="false"
-      style="width:100%;box-sizing:border-box;font-family:'Share Tech Mono',monospace;font-size:15px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.2);border-radius:3px;color:var(--cyan);padding:9px 13px;outline:none;letter-spacing:0.1em;margin-bottom:14px;transition:border-color 0.2s;">
-
-    <label style="display:block;font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:0.22em;color:rgba(200,232,248,0.38);margin-bottom:5px;">PASSWORD</label>
-    <input id="login-pass" type="password" autocomplete="off"
-      style="width:100%;box-sizing:border-box;font-family:'Share Tech Mono',monospace;font-size:15px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.2);border-radius:3px;color:var(--cyan);padding:9px 13px;outline:none;letter-spacing:0.16em;margin-bottom:8px;transition:border-color 0.2s;">
-
-    <div id="login-error" style="color:#ff5555;font-size:10px;letter-spacing:0.12em;min-height:14px;margin-bottom:10px;text-align:center;"></div>
-
-    <button onclick="attemptLogin()"
-      style="width:100%;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.22em;color:#020810;background:var(--cyan);border:none;border-radius:3px;padding:12px;cursor:pointer;text-transform:uppercase;box-shadow:0 0 18px rgba(0,245,255,0.35);transition:all 0.15s;">
-      ENTRA ▶
-    </button>
-  </div>
-
-  <div style="margin-top:16px;font-size:9px;letter-spacing:0.14em;color:rgba(200,232,248,0.18);">Solo gli account registrati possono accedere</div>
-</div>
-
 <canvas id="c"></canvas>
 
 <!-- Language toggle -->
@@ -688,30 +659,12 @@
       </div>
       <div id="ctrl-mode-hint" style="margin-top:10px;font-size:11px;color:rgba(200,232,248,0.45);letter-spacing:0.06em;line-height:1.7;text-align:center;"></div>
 
-      <!-- ── Dev Panel (solo admin) ── -->
-      <div id="sett-dev-btn-wrap" style="margin-top:18px;display:none;">
-        <button id="sett-dev-btn" onclick="openModal('devpanel')"
-          style="width:100%;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;padding:12px;border:1px solid rgba(255,215,0,0.35);border-radius:4px;background:rgba(255,215,0,0.07);color:var(--gold);cursor:pointer;transition:all 0.15s;">
-          ⚙ PANNELLO SVILUPPATORE
-        </button>
+      <!-- ── Nome (facoltativo) ── -->
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,245,255,0.1);">
+        <label for="sett-name" data-i="sett_name" style="display:block;font-size:10px;letter-spacing:0.14em;color:rgba(200,232,248,0.45);text-align:center;margin-bottom:10px;">NOME IN CLASSIFICA (FACOLTATIVO)</label>
+        <input id="sett-name" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Pilota"
+          style="width:100%;box-sizing:border-box;font-family:'Share Tech Mono',monospace;font-size:16px;text-align:center;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.2);border-radius:3px;color:var(--cyan);padding:9px 13px;outline:none;">
       </div>
-
-      <!-- ── Logout ── -->
-      <div id="sett-logout-section" style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,245,255,0.1);">
-        <div style="font-size:10px;letter-spacing:0.14em;color:rgba(200,232,248,0.35);text-align:center;margin-bottom:10px;">
-          Connesso come <span id="sett-logout-user" style="color:var(--cyan);"></span>
-        </div>
-        <button onclick="logout()"
-          style="width:100%;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;padding:12px;border:1px solid rgba(255,80,80,0.3);border-radius:4px;background:rgba(255,80,80,0.07);color:#ff5555;cursor:pointer;transition:all 0.15s;">
-          ✕ LOGOUT
-        </button>
-      </div>
-    </div>
-
-    <!-- Dev Panel — admin only -->
-    <div id="modal-devpanel" class="hidden">
-      <div class="modal-title">⚙ GESTIONE UTENTI</div>
-      <div id="devpanel-content" style="width:100%;margin-top:8px;"></div>
     </div>
 
   </div>
@@ -751,15 +704,9 @@
 
 <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 <script>
-// ACCOUNT SYSTEM — localStorage-based, no server required
-// Accounts: Nicola (admin), Valo, Ale — inizializzati al primo avvio
+// GIOCATORE — nessun account: si entra e si gioca.
+// Il nome è facoltativo e resta nel browser, insieme ai record.
 // ══════════════════════════════════════════════════════════════════
-
-const DEFAULT_ACCOUNTS = [
-  { id: 1, username: 'Nicola', password: 'abc', isAdmin: true  },
-  { id: 2, username: 'Valo',   password: '123', isAdmin: false },
-  { id: 3, username: 'Ale',    password: '123', isAdmin: false },
-];
 
 // ── Seeded PRNG — stesso mondo per tutti i giocatori ogni giorno ──────
 function mulberry32(seed) {
@@ -785,26 +732,21 @@ function initWorldSeeded() {
 }
 // ──────────────────────────────────────────────────────────────────────
 
-let currentUser = null;
+const DEFAULT_NAME = 'Pilota';
+let currentUser = { username: DEFAULT_NAME };
 
-function initAccounts() {
-  if (!localStorage.getItem('vr_accounts')) {
-    localStorage.setItem('vr_accounts', JSON.stringify(DEFAULT_ACCOUNTS));
-  }
+function initPlayer() {
+  // vr_session è il nome usato quando c'erano gli account: si tiene, così il record non si perde
+  const name = localStorage.getItem('vr_name') || localStorage.getItem('vr_session') || DEFAULT_NAME;
+  localStorage.removeItem('vr_accounts');
+  localStorage.removeItem('vr_session');
+  setPlayerName(name);
 }
 
-function getAccounts() {
-  try { return JSON.parse(localStorage.getItem('vr_accounts') || '[]'); }
-  catch { return []; }
-}
-
-function saveAccounts(arr) {
-  localStorage.setItem('vr_accounts', JSON.stringify(arr));
-}
-
-function getNextId() {
-  const accounts = getAccounts();
-  return accounts.length ? Math.max(...accounts.map(a => a.id)) + 1 : 1;
+function setPlayerName(name) {
+  name = name.trim().slice(0, 20) || DEFAULT_NAME;
+  currentUser = { username: name };
+  localStorage.setItem('vr_name', name);
 }
 
 // Restituisce il best score per un utente
@@ -816,257 +758,6 @@ function setUserBest(username, score) {
   const cur = getUserBest(username);
   if (score > cur) localStorage.setItem('vr_best_' + username, score);
 }
-
-// ── Login / Logout ─────────────────────────────────────────────
-function attemptLogin() {
-  const user = document.getElementById('login-user').value.trim();
-  const pass = document.getElementById('login-pass').value;
-  const err  = document.getElementById('login-error');
-  const accounts = getAccounts();
-  const match = accounts.find(a => a.username === user && a.password === pass);
-  if (!match) {
-    err.textContent = 'Credenziali non valide';
-    document.getElementById('login-pass').value = '';
-    return;
-  }
-  currentUser = match;
-  localStorage.setItem('vr_session', match.username);
-  document.getElementById('login-screen').style.display = 'none';
-  err.textContent = '';
-  applyUserContext();
-  AudioEngine.init();
-  AudioEngine.startMusic();
-  MP.connect();
-  setTimeout(() => MP.sendLoginEvent(currentUser.username), 800);
-  showStart(); // mostra la schermata principale del gioco
-}
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem('vr_session');
-  // Torna alla login screen
-  document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('login-user').value = '';
-  document.getElementById('login-pass').value = '';
-  document.getElementById('login-error').textContent = '';
-  // Ferma musica / audio
-  AudioEngine.stopMusic();
-  AudioEngine.stopThrust();
-  MP.disconnect();
-  // Chiudi modal e schermata di gioco se aperte
-  closeModal();
-  showStart();
-}
-
-// Ripristina sessione al refresh pagina
-function restoreSession() {
-  initAccounts();
-  const savedUser = localStorage.getItem('vr_session');
-  if (savedUser) {
-    const accounts = getAccounts();
-    const match = accounts.find(a => a.username === savedUser);
-    if (match) {
-      currentUser = match;
-      document.getElementById('login-screen').style.display = 'none';
-      applyUserContext();
-      MP.connect();
-      setTimeout(() => MP.sendLoginEvent(currentUser.username), 800);
-      return true;
-    }
-  }
-  return false;
-}
-
-// Aggiorna UI con i dati dell'utente loggato
-function applyUserContext() {
-  if (!currentUser) return;
-  const best = getUserBest(currentUser.username);
-  const hb = document.getElementById('hud-best');
-  if (hb) hb.textContent = best;
-  // Mostra pulsante dev panel nelle impostazioni se admin
-  const devWrap = document.getElementById('sett-dev-btn-wrap');
-  if (devWrap) devWrap.style.display = currentUser.isAdmin ? '' : 'none';
-  // Mostra logout nel pannello impostazioni
-  const logoutSection = document.getElementById('sett-logout-section');
-  if (logoutSection) {
-    logoutSection.style.display = '';
-    const logoutUser = document.getElementById('sett-logout-user');
-    if (logoutUser) logoutUser.textContent = currentUser.username;
-  }
-}
-
-// Enter key su login form
-function _loginKeydown(e) { if (e.key === 'Enter') attemptLogin(); }
-
-// ── Dev Panel ──────────────────────────────────────────────────
-function renderDevPanel() {
-  const accounts = getAccounts();
-  const div = document.getElementById('devpanel-content');
-  if (!div) return;
-
-  div.innerHTML = `
-    <div style="font-size:10px;letter-spacing:0.15em;color:rgba(200,232,248,0.4);margin-bottom:12px;">
-      ${accounts.length} account registrati
-    </div>
-    <div id="dev-users-list" style="margin-bottom:16px;display:flex;flex-direction:column;gap:8px;"></div>
-    <div style="border-top:1px solid rgba(0,245,255,0.12);padding-top:14px;margin-top:4px;">
-      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:0.22em;color:rgba(200,232,248,0.4);margin-bottom:10px;">AGGIUNGI UTENTE</div>
-      <div style="display:flex;gap:8px;margin-bottom:6px;">
-        <input id="dev-new-user" placeholder="Nome utente" maxlength="20" autocomplete="off"
-          style="flex:1;font-family:'Share Tech Mono',monospace;font-size:13px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.18);border-radius:3px;color:var(--cyan);padding:7px 10px;outline:none;">
-        <input id="dev-new-pass" placeholder="Password" maxlength="30" type="password"
-          style="flex:1;font-family:'Share Tech Mono',monospace;font-size:13px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.18);border-radius:3px;color:var(--cyan);padding:7px 10px;outline:none;">
-      </div>
-      <div id="dev-add-error" style="color:#ff5555;font-size:10px;min-height:14px;margin-bottom:6px;"></div>
-      <button onclick="devAddUser()"
-        style="width:100%;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;color:#020810;background:var(--cyan);border:none;border-radius:3px;padding:9px;cursor:pointer;">
-        + AGGIUNGI
-      </button>
-    </div>
-  `;
-
-  const list = document.getElementById('dev-users-list');
-  accounts.forEach(acc => {
-    const row = document.createElement('div');
-    row.style.cssText = 'background:rgba(0,245,255,0.04);border:1px solid rgba(0,245,255,0.12);border-radius:4px;padding:10px 12px;';
-    row.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-        <span style="font-family:'Orbitron',sans-serif;font-size:10px;color:${acc.isAdmin ? 'var(--gold)' : 'var(--cyan)'};letter-spacing:0.12em;">
-          ${escHtml(acc.username)}${acc.isAdmin ? ' ★' : ''}
-        </span>
-        <div style="display:flex;gap:5px;">
-          <button onclick="devShowLogins('${escHtml(acc.username)}')"
-            style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.1em;background:rgba(255,215,0,0.08);color:var(--gold);border:1px solid rgba(255,215,0,0.25);border-radius:3px;padding:4px 8px;cursor:pointer;">
-            ACCESSI
-          </button>
-          <button onclick="devToggleEdit(${acc.id})"
-            style="font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.1em;background:rgba(0,245,255,0.1);color:var(--cyan);border:1px solid rgba(0,245,255,0.25);border-radius:3px;padding:4px 8px;cursor:pointer;">
-            MODIFICA
-          </button>
-        </div>
-      </div>
-      <div id="dev-edit-${acc.id}" style="display:none;margin-top:10px;">
-        <div style="display:flex;gap:6px;margin-bottom:6px;">
-          <input id="dev-edit-user-${acc.id}" value="${escHtml(acc.username)}" maxlength="20"
-            style="flex:1;font-family:'Share Tech Mono',monospace;font-size:12px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.18);border-radius:3px;color:var(--cyan);padding:6px 8px;outline:none;" placeholder="Nome utente">
-          <input id="dev-edit-pass-${acc.id}" type="password" placeholder="Nuova password" maxlength="30"
-            style="flex:1;font-family:'Share Tech Mono',monospace;font-size:12px;background:rgba(0,245,255,0.05);border:1px solid rgba(0,245,255,0.18);border-radius:3px;color:var(--cyan);padding:6px 8px;outline:none;">
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button onclick="devSaveEdit(${acc.id})"
-            style="flex:1;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;background:rgba(0,245,255,0.12);color:var(--cyan);border:1px solid rgba(0,245,255,0.3);border-radius:3px;padding:6px;cursor:pointer;">
-            ✓ SALVA
-          </button>
-          ${acc.id !== 1 ? `<button onclick="devDeleteUser(${acc.id})"
-            style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.1em;background:rgba(255,60,60,0.1);color:#ff5555;border:1px solid rgba(255,60,60,0.3);border-radius:3px;padding:6px 10px;cursor:pointer;">
-            ✕
-          </button>` : ''}
-        </div>
-      </div>
-      <!-- Pannello accessi (nascosto) -->
-      <div id="dev-logins-${escHtml(acc.username)}" style="display:none;margin-top:10px;border-top:1px solid rgba(0,245,255,0.1);padding-top:8px;">
-        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:0.18em;color:rgba(200,232,248,0.35);margin-bottom:8px;">CRONOLOGIA ACCESSI</div>
-        <div id="dev-logins-content-${escHtml(acc.username)}" style="font-size:11px;color:rgba(200,232,248,0.6);"></div>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-}
-
-// Mostra/nasconde cronologia accessi per un utente
-function devShowLogins(username) {
-  const panel = document.getElementById('dev-logins-' + username);
-  const content = document.getElementById('dev-logins-content-' + username);
-  if (!panel || !content) return;
-
-  if (panel.style.display !== 'none') { panel.style.display = 'none'; return; }
-  panel.style.display = 'block';
-  content.innerHTML = '<span style="opacity:0.4;">Caricamento...</span>';
-
-  Promise.all([
-    fetch(SERVER_URL + '/admin/online').then(r => r.json()),
-    fetch(SERVER_URL + '/admin/logins').then(r => r.json()),
-  ]).then(([online, events]) => {
-      const isOnline = online.includes(username);
-      const userEvents = events.filter(e => e.username === username).reverse();
-      const onlineBadge = isOnline
-        ? '<span style="color:#00ff60;font-size:10px;margin-bottom:6px;display:block;">● Online adesso</span>'
-        : '';
-      if (userEvents.length === 0) {
-        content.innerHTML = onlineBadge + '<span style="opacity:0.35;">Nessun accesso registrato</span>';
-        return;
-      }
-      content.innerHTML = onlineBadge + userEvents.slice(0, 15).map(e => {
-        const d = new Date(e.timestamp);
-        const date = d.toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit', year:'2-digit' });
-        const time = d.toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' });
-        return `<div style="padding:5px 0;border-bottom:1px solid rgba(0,245,255,0.07);display:flex;gap:8px;align-items:baseline;">
-          <span style="color:var(--cyan);font-family:'Share Tech Mono',monospace;white-space:nowrap;">${date} ${time}</span>
-          <span style="opacity:0.55;">${e.browser} · ${e.os}</span>
-          <span style="opacity:0.3;font-size:10px;margin-left:auto;">IP ${e.ip || '?'}</span>
-        </div>`;
-      }).join('');
-    })
-    .catch(() => { content.innerHTML = '<span style="color:#ff5555;">Server non raggiungibile — verifica che Railway sia online</span>'; });
-}
-function devToggleEdit(id) {
-  const el = document.getElementById('dev-edit-' + id);
-  if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-}
-
-function devSaveEdit(id) {
-  const newUser = (document.getElementById('dev-edit-user-' + id)?.value || '').trim();
-  const newPass = (document.getElementById('dev-edit-pass-' + id)?.value || '').trim();
-  if (!newUser) return;
-
-  let accounts = getAccounts();
-  // Check duplicate username (excluding this account)
-  if (accounts.some(a => a.id !== id && a.username === newUser)) {
-    alert('Nome utente già in uso.'); return;
-  }
-
-  accounts = accounts.map(a => {
-    if (a.id !== id) return a;
-    const updated = { ...a, username: newUser };
-    if (newPass) updated.password = newPass;
-    return updated;
-  });
-  saveAccounts(accounts);
-
-  // Se l'utente ha modificato sé stesso, aggiorna sessione
-  if (currentUser && currentUser.id === id) {
-    currentUser = accounts.find(a => a.id === id);
-    localStorage.setItem('vr_session', currentUser.username);
-  }
-
-  renderDevPanel();
-}
-
-function devAddUser() {
-  const u = (document.getElementById('dev-new-user')?.value || '').trim();
-  const p = (document.getElementById('dev-new-pass')?.value || '').trim();
-  const errEl = document.getElementById('dev-add-error');
-
-  if (!u || !p) { errEl.textContent = 'Compila entrambi i campi.'; return; }
-  const accounts = getAccounts();
-  if (accounts.some(a => a.username === u)) { errEl.textContent = 'Nome già in uso.'; return; }
-
-  accounts.push({ id: getNextId(), username: u, password: p, isAdmin: false });
-  saveAccounts(accounts);
-  errEl.textContent = '';
-  renderDevPanel();
-}
-
-function devDeleteUser(id) {
-  if (id === 1) return; // non cancellare Nicola
-  if (!confirm('Eliminare questo utente?')) return;
-  let accounts = getAccounts();
-  accounts = accounts.filter(a => a.id !== id);
-  saveAccounts(accounts);
-  renderDevPanel();
-}
-
 
 // ══════════════════════════════════════════════════════════════════
 // MULTIPLAYER — Socket.io client
@@ -1282,14 +973,10 @@ const MP = (() => {
     remotePlayers.clear(); remoteBullets.length=0; _inGame=false;
   }
 
-  function sendLoginEvent(username) {
-    if (socket && socket.connected) socket.emit('login_event', { username });
-  }
-
   return { connect, joinGame, leaveGame, sendUpdate, sendBullet, checkHit,
            updateRemoteBullets, updateRemotePlayers,
            drawRemotePlayers, drawRemoteBullets, drawHitMessage,
-           disconnect, sendLoginEvent,
+           disconnect,
            get active()        { return !!socket && _inGame; },
            get remotePlayers() { return remotePlayers; } };
 })();
@@ -1385,7 +1072,6 @@ let voidTurrets = [];       // stationary shooters in void world
 let voidTurretBullets = []; // bullets from void turrets
 let voidReapers = [];       // fast orbiting enemies that charge at player
 let voidPulseRings = [];    // expanding damage rings
-let savedName = localStorage.getItem('vr_name') || '';
 let controlMode = localStorage.getItem('vr_ctrl') || 'arrows'; // 'arrows' | 'mouse'
 
 // ─── WORLD ───────────────────────────────────────────────────────
@@ -1988,6 +1674,7 @@ const STRINGS = {
     sett_audio_label: 'AUDIO',
     sett_control_label: 'MODALITÀ CONTROLLI',
     sett_arrows: 'FRECCE / WASD',
+    sett_name: 'NOME IN CLASSIFICA (FACOLTATIVO)',
     sett_mouse: 'MOUSE',
     sett_hint_arrows: 'Usa le frecce direzionali o WASD per muovere la navicella. Spazio = boost. F = sparo.',
     sett_hint_mouse: 'La navicella segue il cursore del mouse. Distanza dal centro = velocità. Click sinistro = sparo. Spazio = boost.',
@@ -2046,6 +1733,7 @@ const STRINGS = {
     sett_audio_label: 'AUDIO',
     sett_control_label: 'CONTROL MODE',
     sett_arrows: 'ARROWS / WASD',
+    sett_name: 'LEADERBOARD NAME (OPTIONAL)',
     sett_mouse: 'MOUSE',
     sett_hint_arrows: 'Use arrow keys or WASD to move the ship. Space = boost. F = fire.',
     sett_hint_mouse: 'The ship follows your mouse cursor. Distance from center = speed. Left click = fire. Space = boost.',
@@ -2116,15 +1804,15 @@ function showInstrTab(tab) {
 }
 
 // ─── LOCALSTORAGE ────────────────────────────────────────────────
-// Account-based leaderboard — legge il best score di ogni account registrato
+// Classifica: un record per ogni nome salvato in questo browser
 function getScores() {
-  const accounts = getAccounts();
-  return accounts
-    .map(a => ({
-      name: a.username,
-      score: getUserBest(a.username),
-      time: parseInt(localStorage.getItem('vr_best_time_' + a.username) || '0'),
-      isAdmin: a.isAdmin,
+  return Object.keys(localStorage)
+    .filter(k => k.startsWith('vr_best_') && !k.startsWith('vr_best_time_') && k !== 'vr_best_score')
+    .map(k => k.slice('vr_best_'.length))
+    .map(name => ({
+      name,
+      score: getUserBest(name),
+      time: parseInt(localStorage.getItem('vr_best_time_' + name) || '0'),
     }))
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 }
@@ -5940,13 +5628,6 @@ function gameLoop(ts) {
 
 // ─── SHOW / HIDE SCREENS ─────────────────────────────────────────
 function showStart() {
-  if (!currentUser) {
-    // Non loggato — mostra login screen
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('screen-start').classList.add('hidden');
-    return;
-  }
-  document.getElementById('login-screen').style.display = 'none';
   document.getElementById('screen-start').classList.remove('hidden');
   document.getElementById('screen-over').classList.add('hidden');
   document.getElementById('hud').style.display = 'none';
@@ -5978,7 +5659,7 @@ function showGameOver() {
   const isRecord = Math.floor(score) > bestScore;
   document.getElementById('record-badge').textContent = isRecord ? STRINGS[currentLang].record_badge : '';
 
-  // Auto-salva punteggio per l'utente loggato (nessun input manuale)
+  // Salva da solo il punteggio
   if (currentUser) {
     const finalScore = Math.floor(score);
     saveCurrentUserScore(finalScore, elapsed);
@@ -6013,14 +5694,11 @@ function openModal(which) {
   document.getElementById('modal-leaderboard').classList.add('hidden');
   document.getElementById('modal-skins').classList.add('hidden');
   document.getElementById('modal-settings').classList.add('hidden');
-  document.getElementById('modal-devpanel').classList.add('hidden');
   document.getElementById('modal-' + which).classList.remove('hidden');
-  if (which === 'modal-devpanel') document.getElementById('modal-devpanel').classList.remove('hidden');
   if (which === 'leaderboard') renderLeaderboardModal();
   if (which === 'skins') renderSkinGrid();
   if (which === 'instructions') showInstrTab('controls');
   if (which === 'settings') renderSettings();
-  if (which === 'devpanel') { renderDevPanel(); }
 }
 
 function renderSkinGrid() {
@@ -6142,6 +5820,7 @@ function renderSettings() {
     const key = el.getAttribute('data-i');
     if (s[key] !== undefined) el.textContent = s[key];
   });
+  document.getElementById('sett-name').value = currentUser.username === DEFAULT_NAME ? '' : currentUser.username;
   // Sync language button label
   const langLbl = document.getElementById('sett-lang-label');
   if (langLbl) langLbl.textContent = currentLang === 'it' ? '🌐 EN' : '🌐 IT';
@@ -6257,16 +5936,9 @@ buildPlanetCache(); // cache planet bodies before first frame
 // Restore control mode cursor
 canvas.style.cursor = controlMode === 'mouse' ? 'crosshair' : 'default';
 applyLang();
-// Prova a ripristinare una sessione salvata (es. dopo refresh pagina)
-const _hadSession = restoreSession();
-if (!_hadSession) {
-  // Nessuna sessione — mostra login screen, nascondi tutto il resto
-  document.getElementById('screen-start').classList.add('hidden');
-  document.getElementById('screen-over').classList.add('hidden');
-} else {
-  // Sessione ripristinata — mostra schermata principale
-  showStart();
-}
+initPlayer();
+MP.connect();
+showStart();
 
 lastTime = performance.now();
 animId = requestAnimationFrame(gameLoop);
@@ -6282,9 +5954,9 @@ document.addEventListener('click',   _audioBootstrap, { once: true });
 document.addEventListener('keydown',  _audioBootstrap, { once: true });
 document.addEventListener('touchstart', _audioBootstrap, { once: true, passive: true });
 
-// (login form enter key)
-document.getElementById('login-user').addEventListener('keydown', _loginKeydown);
-document.getElementById('login-pass').addEventListener('keydown', _loginKeydown);
+// Nome facoltativo: i tasti scritti qui non devono comandare il gioco
+document.getElementById('sett-name').addEventListener('keydown', e => e.stopPropagation());
+document.getElementById('sett-name').addEventListener('input', e => setPlayerName(e.target.value));
 </script>
 </body>
 </html>

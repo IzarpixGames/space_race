@@ -9,26 +9,6 @@ const io         = new Server(httpServer, {
 });
 
 const players    = {};
-const loginLog   = [];
-
-function parseBrowser(ua) {
-  if (!ua) return 'Sconosciuto';
-  if (ua.includes('Edg/'))     return 'Edge';
-  if (ua.includes('OPR/') || ua.includes('Opera')) return 'Opera';
-  if (ua.includes('Chrome'))   return 'Chrome';
-  if (ua.includes('Safari') && !ua.includes('Chrome')) return 'Safari';
-  if (ua.includes('Firefox'))  return 'Firefox';
-  return 'Altro';
-}
-function parseOS(ua) {
-  if (!ua) return 'Sconosciuto';
-  if (ua.includes('iPhone') || ua.includes('iPad')) return 'iOS';
-  if (ua.includes('Android'))  return 'Android';
-  if (ua.includes('Windows'))  return 'Windows';
-  if (ua.includes('Mac OS X')) return 'macOS';
-  if (ua.includes('Linux'))    return 'Linux';
-  return 'Altro';
-}
 
 // CORS — permette fetch dal browser (Netlify → Railway)
 app.use((req, res, next) => {
@@ -40,32 +20,7 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', online: Object.keys(players).length });
 });
 
-// Chi è online adesso
-app.get('/admin/online', (req, res) => {
-  res.json(Object.values(players).map(p => p.username));
-});
-
-// Storico accessi
-app.get('/admin/logins', (req, res) => {
-  res.json(loginLog);
-});
-
 io.on('connection', (socket) => {
-  const ip = (socket.handshake.headers['x-forwarded-for'] || '').split(',')[0].trim()
-             || socket.handshake.address;
-  const ua = socket.handshake.headers['user-agent'] || '';
-
-  socket.on('login_event', (data) => {
-    const entry = {
-      username:  data.username,
-      timestamp: new Date().toISOString(),
-      ip, browser: parseBrowser(ua), os: parseOS(ua),
-    };
-    loginLog.push(entry);
-    if (loginLog.length > 500) loginLog.shift();
-    console.log(`[login] ${entry.username} — ${entry.browser} su ${entry.os}`);
-  });
-
   socket.on('join', (data) => {
     players[socket.id] = {
       id: socket.id, username: data.username, skin: data.skin,
